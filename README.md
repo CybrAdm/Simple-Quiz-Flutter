@@ -8,7 +8,7 @@ A small interactive Flutter quiz application built to practice **Cubit-based sta
 - **Prerequisites:** Basic Dart syntax, Flutter widgets, and an introductory understanding of state management.
 
 - Special thanks to Robotech Student Activity – Faculty of Computer and Information Sciences (FCIS), Ain Shams University for teaching us Flutter during the Summer Training '26
-- 
+  
 ---
 
 ## 1. Project Overview
