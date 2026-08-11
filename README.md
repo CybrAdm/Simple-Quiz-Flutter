@@ -1,4 +1,4 @@
-# countercubit
+# Simple-Quiz-Flutter
 
 A new Flutter project.
 
