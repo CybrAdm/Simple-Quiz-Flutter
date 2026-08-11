@@ -7,6 +7,8 @@ A small interactive Flutter quiz application built to practice **Cubit-based sta
 - **Estimated Time:** 1 Day
 - **Prerequisites:** Basic Dart syntax, Flutter widgets, and an introductory understanding of state management.
 
+- Special thanks to Robotech Student Activity – Faculty of Computer and Information Sciences (FCIS), Ain Shams University for teaching us Flutter during the Summer Training '26
+- 
 ---
 
 ## 1. Project Overview
@@ -32,7 +34,6 @@ When the user selects an option:
 - Determine whether the selected option matches the correct answer.
 - Highlight the correct option in **green**.
 - If the user picked a wrong option, highlight their selection in **red**.
-- Display a clear result message: `Correct` or `Wrong`.
 - Disable further selection on that question once it has been answered.
 
 ### 2.4 Reset / Try Again
@@ -49,17 +50,17 @@ The app is structured around a `QuizCubit` that exposes an immutable `QuizState`
 
 | Field                | Type           | Description                                   |
 |----------------------|----------------|------------------------------------------------|
-| `currentIndex`       | `int`          | Index of the question currently shown           |
+| `questionIndex`       | `int`          | Index of the question currently shown           |
 | `score`              | `int`          | Number of correctly answered questions          |
-| `status`             | `AnswerStatus` | `unanswered` / `correct` / `wrong`              |
-| `selectedOptionIndex`| `int?`         | Which option the user tapped                    |
+| `status`             | `bool` | `False` / `True`            |
+| `answerIndex`| `int?`         | Which option the user tapped                    |
 | `isFinished`         | `bool`         | Whether the quiz has reached the end            |
 
 ### 3.1 Cubit Methods
 
-- **`selectAnswer(int index)`** — evaluates the tapped option and emits correct/wrong state plus updated score.
+- **`selectAnswer(int answerIndex)`** — evaluates the tapped option and emits correct/wrong state plus updated score.
 - **`nextQuestion()`** — advances to the next question, or marks the quiz finished if it was the last one.
-- **`resetQuiz()`** — emits a fresh initial state to restart the quiz.
+- **`restartQuiz()`** — emits a fresh initial state to restart the quiz.
 
 ---
 
@@ -95,26 +96,3 @@ cd <project-folder>
 flutter pub get
 flutter run
 ```
-
----
-
-## 6. Suggested Project Structure
-
-```
-lib/
-├── main.dart
-├── cubit/
-│   ├── quiz_cubit.dart
-│   └── quiz_state.dart
-├── models/
-│   └── question.dart
-└── screens/
-    ├── quiz_screen.dart
-    └── result_screen.dart
-```
-
----
-
-## 7. License
-
-This project is created for educational purposes as part of a Flutter state management mini project.
