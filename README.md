@@ -1,98 +1,58 @@
-# Flutter Quiz App — State Management with Cubit (flutter_bloc)
+# Football Quiz
 
-## Mini Project
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
+![State](https://img.shields.io/badge/State-Cubit-13B9FD?style=flat-square)
 
-A small interactive Flutter quiz application built to practice **Cubit-based state management** using the `flutter_bloc` package.
+A ten-question football quiz built in Flutter to practise state management with Cubit. All quiz logic lives in the Cubit, and the widgets only react to state.
 
-- **Estimated Time:** 1 Day
-- **Prerequisites:** Basic Dart syntax, Flutter widgets, and an introductory understanding of state management.
+<p align="center">
+  <img src="docs/question.png" width="250" alt="A quiz question" />
+  <img src="docs/answer.png" width="250" alt="A wrong answer in red, with the correct one in green" />
+</p>
 
-- Special thanks to Robotech Student Activity – Faculty of Computer and Information Sciences (FCIS), Ain Shams University for teaching us Flutter during the Summer Training '26
-  
----
+## Features
 
-## 1. Project Overview
+- Shows question progress and a live score
+- Marks the correct answer in green and a wrong choice in red
+- Locks the question after the first answer
+- Shows the final score, with an option to restart
 
-This project presents the user with multiple-choice questions, checks their selected answer, and reports whether it was correct or wrong.
+## How the state works
 
-The app is structured using the **Cubit** pattern so that all quiz logic (score, current question, answer status) lives outside the UI — widgets simply react to state changes.
+`QuestionCubit` exposes a `QuestionState`:
 
----
+| Field | Type | Meaning |
+|---|---|---|
+| `questionIndex` | `int` | Current question |
+| `answerIndex` | `int?` | Selected option, or `null` if unanswered |
+| `score` | `int` | Correct answers so far |
+| `status` | `bool` | Whether the last answer was correct |
+| `isFinished` | `bool` | Whether the quiz is over |
 
-## 2. Functional Requirements
+| Method | What it does |
+|---|---|
+| `selectAnswer()` | Checks the answer and updates the score, once per question |
+| `nextQuestion()` | Moves on, or ends the quiz after the last question |
+| `restartQuiz()` | Resets everything |
 
-### 2.1 Display the Question
-- Show one question at a time on the screen.
-- Include a progress counter (e.g. `Question 1 / 4`).
+## Getting started
 
-### 2.2 Multiple Choice Answers
-- Provide at least 3 selectable answer options per question (this project uses 4).
-- Options are presented as tappable widgets (buttons or list tiles).
-
-### 2.3 Answer Feedback
-When the user selects an option:
-- Determine whether the selected option matches the correct answer.
-- Highlight the correct option in **green**.
-- If the user picked a wrong option, highlight their selection in **red**.
-- Disable further selection on that question once it has been answered.
-
-### 2.4 Reset / Try Again
-- After the quiz ends, show the final score and a **Reset Quiz** button.
-- Tapping it clears the score and answer state and restarts from the first question.
-
----
-
-## 3. State Management (Cubit) Design
-
-The app is structured around a `QuizCubit` that exposes an immutable `QuizState`.
-
-### State Fields
-
-| Field                | Type           | Description                                   |
-|----------------------|----------------|------------------------------------------------|
-| `questionIndex`       | `int`          | Index of the question currently shown           |
-| `score`              | `int`          | Number of correctly answered questions          |
-| `status`             | `bool` | `False` / `True`            |
-| `answerIndex`| `int?`         | Which option the user tapped                    |
-| `isFinished`         | `bool`         | Whether the quiz has reached the end            |
-
-### 3.1 Cubit Methods
-
-- **`selectAnswer(int answerIndex)`** — evaluates the tapped option and emits correct/wrong state plus updated score.
-- **`nextQuestion()`** — advances to the next question, or marks the quiz finished if it was the last one.
-- **`restartQuiz()`** — emits a fresh initial state to restart the quiz.
-
----
-
-## 4. The Application Entry Point (`main` function)
-
-1. Create a list of `Question` objects (text, options, correct answer index) to act as the quiz bank.
-2. Wrap the app's root widget with a `BlocProvider` that creates the `QuizCubit`.
-3. Use a `BlocBuilder` to rebuild the question screen whenever the state changes.
-4. Show the result screen (score + Reset Quiz button) once `isFinished` is `true`.
-
-> **Hint:** Keep all scoring and answer-checking logic inside the Cubit — widgets should only read state and call Cubit methods, never compute correctness themselves.
-
----
-
-## 5. Getting Started
-
-### Prerequisites
-- [Flutter SDK](https://flutter.dev/docs/get-started/install) installed
-- `flutter_bloc` package added to `pubspec.yaml`
-
-```yaml
-dependencies:
-  flutter:
-    sdk: flutter
-  flutter_bloc: ^8.1.3
-```
-
-### Installation
+**You need:** the [Flutter SDK](https://docs.flutter.dev/get-started/install) with Dart 3.12 or later.
 
 ```bash
-git clone <repository-url>
-cd <project-folder>
+git clone https://github.com/CybrAdm/Simple-Quiz-Flutter.git
+cd Simple-Quiz-Flutter
 flutter pub get
 flutter run
 ```
+
+To use your own questions, edit the `questions` list in [`lib/text_cubit/text_cubit.dart`](lib/text_cubit/text_cubit.dart).
+
+## Acknowledgements
+
+Built during the **RoboTech FCIS Flutter Summer Training '26** at the Faculty of Computer and Information Sciences, Ain Shams University. The original brief is in [`Flutter_Quiz_Task.pdf`](Flutter_Quiz_Task.pdf).
+
+## Author
+
+**Adam Ahmed Abdelbaset** · [GitHub](https://github.com/CybrAdm) · [LinkedIn](https://linkedin.com/in/adamahmed6)
